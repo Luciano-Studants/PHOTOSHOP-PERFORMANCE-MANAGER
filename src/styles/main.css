@@ -1,0 +1,40 @@
+/* PPM - estilos leves. Sem animacoes. Tema escuro por padrao, claro via media query. */
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-size: 12px;
+  color: #dddddd;
+  background-color: #323232;
+}
+/* Barra de rolagem vertical quando o conteudo passa da area visivel do painel. */
+#app { padding: 8px; height: 100%; box-sizing: border-box; overflow-y: auto; }
+
+.nav { display: flex; flex-direction: row; flex-wrap: wrap; margin-bottom: 8px; }
+.nav button {
+  margin: 0 4px 4px 0;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+.nav button.active { font-weight: bold; border-color: #4a90e2; }
+
+.banner { padding: 6px 8px; margin-bottom: 8px; border-radius: 3px; }
+.banner.error { background-color: #7a2b2b; color: #ffffff; }
+.banner.info { background-color: #2b4f7a; color: #ffffff; }
+.hidden { display: none; }
+
+.view h2 { font-size: 14px; margin: 0 0 8px 0; }
+.card { padding: 8px; margin-bottom: 8px; border: 1px solid #555555; border-radius: 3px; }
+.card h3 { font-size: 12px; margin: 0 0 6px 0; }
+.row { display: flex; flex-direction: row; justify-content: space-between; margin-bottom: 3px; }
+.label { opacity: 0.75; margin-right: 8px; }
+.ok { color: #6cc070; }
+.warn { color: #e6b450; }
+.muted { opacity: 0.7; }
+.logbox { max-height: 140px; overflow: auto; font-size: 10px; }
+
+@media (prefers-color-scheme: light) {
+  body { color: #222222; background-color: #f0f0f0; }
+  .card { border-color: #bbbbbb; }
+}
+
+.field { width: 60px; }
+.nav button[disabled], button[disabled] { opacity: 0.4; }
