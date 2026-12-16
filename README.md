@@ -1,4 +1,4 @@
-# Photoshop Performance Manager (PPM) — v0.8.0 (Fase 8)
+# Photoshop Performance Manager (PPM) — v0.9.0 (Fase 9)
 
 Plugin não oficial (Adobe UXP) para diagnóstico e otimização do Photoshop.
 Esta versão contém apenas a **estrutura**: painel, navegação, tratamento de erros e leitura real da versão do Photoshop/UXP. As demais seções mostram o que será entregue e em qual fase; não exibem dados falsos.
@@ -29,6 +29,9 @@ tests/check.js           verificações estáticas (node tests/check.js)
 ## Verificação rápida fora do Photoshop
 
 `node tests/check.js` valida manifest, comparação de versões, limite do logger e se todos os `require` resolvem. **Isso não substitui o teste no Photoshop real.**
+
+## Testes (Fase 9)
+`npm run check` roda todos os testes automáticos (inclui auditoria de segurança do código e teste de fumaça com Photoshop simulado). O roteiro de testes manuais no Photoshop real está em `docs/ROTEIRO-DE-TESTES.md`.
 
 ## Componente auxiliar do Windows (Fase 8) — sem C++ e sem SDK da Adobe
 O UXP não lê GPU, discos, CPU em tempo real nem a RAM do Photoshop. Em vez de um plugin híbrido em C++ (exige SDK da Adobe, Visual Studio e senha de administrador para instalar), o plugin gera dois scripts de **somente leitura** na própria pasta de dados e executa o `.bat` quando você clica em "Coletar dados do Windows" (aba Monitor):

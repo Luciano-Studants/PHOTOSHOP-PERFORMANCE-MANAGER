@@ -1,9 +1,9 @@
 {
   "name": "photoshop-performance-manager",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Plugin nao oficial (UXP) para diagnostico e otimizacao do Adobe Photoshop.",
   "private": true,
   "scripts": {
-    "check": "node tests/check.js && node tests/diagnostics.test.js && node tests/optimizer.test.js && node tests/cleanup.test.js && node tests/monitor.test.js && node tests/quick.test.js && node tests/hostinfo.test.js"
+    "check": "node tests/check.js && node tests/diagnostics.test.js && node tests/optimizer.test.js && node tests/cleanup.test.js && node tests/monitor.test.js && node tests/quick.test.js && node tests/hostinfo.test.js && node tests/security.test.js && node tests/smoke.test.js"
   }
 }
