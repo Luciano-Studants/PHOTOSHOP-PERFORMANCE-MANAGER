@@ -2,7 +2,7 @@
   "manifestVersion": 5,
   "id": "com.ppm.photoshopperformancemanager",
   "name": "Photoshop Performance Manager",
-  "version": "0.7.3",
+  "version": "0.8.0",
   "main": "index.html",
   "host": {
     "app": "PS",
@@ -34,6 +34,12 @@
     }
   ],
   "requiredPermissions": {
-    "localFileSystem": "request"
+    "localFileSystem": "request",
+    "launchProcess": {
+      "schemes": [],
+      "extensions": [
+        ".bat"
+      ]
+    }
   }
 }

@@ -6,10 +6,13 @@ const { INTERVALS, computeMemory, trackMinFree } = require("../core/monitor.js")
 const { settings } = require("../core/runtime.js");
 const { setMonitorInterval } = require("../core/settings.js");
 const { getSystemInfo } = require("../services/system-service.js");
-const { formatBytes } = require("../utils/format.js");
+const { formatBytes, formatTime } = require("../utils/format.js");
+const { diskWarnings } = require("../core/hostinfo.js");
+const helper = require("../services/helper-service.js");
 const logger = require("../utils/logger.js");
 
 let timer = null; // unico timer possivel; sempre encerrado por dispose()
+let collecting = false; // evita duas coletas ao mesmo tempo
 let minFree = null; // menor RAM livre vista desde que o plugin foi carregado
 
 function pad(n) { return n < 10 ? "0" + n : String(n); }
@@ -58,10 +61,68 @@ function render() {
   }
   root.appendChild(hw);
 
-  const na = card("Não disponível pelo UXP (Fase 8)");
-  ["RAM usada pelo Photoshop", "Uso de CPU em tempo real", "Espaço livre em disco"].forEach((t) => na.appendChild(el("div", "muted", "• " + t)));
-  na.appendChild(el("div", "muted", "A RAM \"usada\" abaixo é do sistema inteiro (total − livre), não só do Photoshop."));
-  root.appendChild(na);
+  // ---- Dados do Windows (componente auxiliar, Fase 8) ----
+  const winBox = el("div");
+  root.appendChild(winBox);
+
+  function drawWindows(res, note) {
+    clear(winBox);
+    const c = card("Dados do Windows (componente auxiliar)");
+    c.appendChild(el("div", "muted", "O UXP não lê GPU, discos, CPU nem a RAM do Photoshop. Para isso o plugin cria dois scripts de leitura (ppm-coletar.bat e ppm-coletar.ps1) na pasta de dados dele e executa o .bat quando você pedir. O Windows/Photoshop vai pedir permissão. O script só lê: não apaga nem altera nada e não usa a internet."));
+    if (note) c.appendChild(el("div", "warn", note));
+    if (res && res.ok) {
+      const r = res.report;
+      c.appendChild(el("div", null, " "));
+      c.appendChild(row("Coletado em", formatTime(r.collectedAt), r.stale ? "warn" : "ok"));
+      if (r.stale) c.appendChild(el("div", "warn", "Dados antigos (" + Math.round(r.ageSec / 60) + " min). Colete de novo para valores atuais."));
+      if (r.photoshop) {
+        if (r.photoshop.running) {
+          c.appendChild(row("RAM do Photoshop (em uso)", r.photoshop.workingSetBytes === null ? "indisponível" : formatBytes(r.photoshop.workingSetBytes)));
+          if (r.photoshop.privateBytes !== null) c.appendChild(row("Memória privada do Photoshop", formatBytes(r.photoshop.privateBytes)));
+        } else {
+          c.appendChild(row("Photoshop", "não encontrado em execução", "warn"));
+        }
+      }
+      c.appendChild(row("CPU (carga no momento da coleta)", r.cpuLoad === null ? "indisponível" : r.cpuLoad + "%"));
+      if (!r.gpus.length) c.appendChild(row("Placa de vídeo", "indisponível", "warn"));
+      r.gpus.forEach((g) => {
+        c.appendChild(row("Placa de vídeo", g.name));
+        if (g.adapterRamBytes !== null) c.appendChild(el("div", "muted", "Memória de vídeo informada: " + formatBytes(g.adapterRamBytes) + " (o Windows limita este campo a 4 GB)."));
+      });
+      if (!r.disks.length) c.appendChild(row("Discos", "indisponível", "warn"));
+      r.disks.forEach((d) => c.appendChild(row("Disco " + d.drive, formatBytes(d.freeBytes) + " livres de " + formatBytes(d.sizeBytes) + " (" + d.freePct + "%)")));
+      diskWarnings(r.disks).forEach((w) => c.appendChild(el("div", "warn", w)));
+      r.errors.forEach((e) => c.appendChild(el("div", "warn", "Falha parcial na coleta — " + e)));
+    } else if (res && !res.missing) {
+      c.appendChild(el("div", "warn", "Não foi possível obter os dados: " + res.error));
+    } else {
+      c.appendChild(el("div", "muted", "Nenhuma coleta feita ainda."));
+    }
+    if (res && res.scriptsPath) c.appendChild(el("div", "muted", "Scripts em: " + res.scriptsPath));
+    const btn = el("button", "", "Coletar dados do Windows");
+    if (collecting) btn.setAttribute("disabled", "disabled");
+    btn.addEventListener("click", () => safe("coletar dados do Windows", async () => {
+      if (collecting) return;
+      collecting = true;
+      try {
+        drawWindows(res, "Coletando… confirme a janela de permissão, se aparecer.");
+        const out = await helper.collect(20000);
+        logger.info("Coletor do Windows: " + (out.ok ? "ok" : out.error));
+        collecting = false;
+        drawWindows(out, null);
+      } finally {
+        collecting = false;
+      }
+    }));
+    c.appendChild(el("div", null, " "));
+    c.appendChild(btn);
+    winBox.appendChild(c);
+  }
+  drawWindows(null, null);
+  safe("ler último relatório", async () => {
+    const last = await helper.readLastReport();
+    if (last.ok) drawWindows(last, null);
+  });
 
   function update() {
     clear(memBox);

@@ -1,4 +1,4 @@
-# Photoshop Performance Manager (PPM) — v0.7.3 (Fase 7)
+# Photoshop Performance Manager (PPM) — v0.8.0 (Fase 8)
 
 Plugin não oficial (Adobe UXP) para diagnóstico e otimização do Photoshop.
 Esta versão contém apenas a **estrutura**: painel, navegação, tratamento de erros e leitura real da versão do Photoshop/UXP. As demais seções mostram o que será entregue e em qual fase; não exibem dados falsos.
@@ -29,6 +29,20 @@ tests/check.js           verificações estáticas (node tests/check.js)
 ## Verificação rápida fora do Photoshop
 
 `node tests/check.js` valida manifest, comparação de versões, limite do logger e se todos os `require` resolvem. **Isso não substitui o teste no Photoshop real.**
+
+## Componente auxiliar do Windows (Fase 8) — sem C++ e sem SDK da Adobe
+O UXP não lê GPU, discos, CPU em tempo real nem a RAM do Photoshop. Em vez de um plugin híbrido em C++ (exige SDK da Adobe, Visual Studio e senha de administrador para instalar), o plugin gera dois scripts de **somente leitura** na própria pasta de dados e executa o `.bat` quando você clica em "Coletar dados do Windows" (aba Monitor):
+- `ppm-coletar.bat` só chama `ppm-coletar.ps1` (PowerShell, `-ExecutionPolicy Bypass` apenas para esse processo).
+- `ppm-coletar.ps1` usa só `Get-CimInstance`, `Get-Process` e `Get-Date`, e grava `sistema.json` na mesma pasta. Não apaga, não altera configurações, não usa a internet, não recebe argumentos e não contém caminhos fixos.
+- O Photoshop/Windows pede sua permissão antes de executar. Você pode abrir os dois arquivos e ler (o caminho aparece no card).
+- O plugin valida o `sistema.json` antes de exibir; campo inválido vira "indisponível".
+- Limites: é uma foto do momento (não é tempo real); a memória de vídeo vem limitada a 4 GB pelo Windows.
+
+## Teste esperado no Photoshop (checklist da Fase 8)
+1. Aba Monitor > "Coletar dados do Windows": aparece janela de permissão; aceite (pode marcar para lembrar).
+2. Em até ~20 s o card mostra: RAM do Photoshop, carga de CPU, placa de vídeo, discos livres. Compare com o Gerenciador de Tarefas.
+3. Se falhar, o card mostra o motivo e a pasta dos scripts; mande o texto.
+4. Abra `ppm-coletar.ps1` no Bloco de Notas e confirme o que ele faz.
 
 ## Teste esperado no Photoshop (checklist da Fase 7)
 1. Aba Início: card "Otimização rápida" com botão Analisar.

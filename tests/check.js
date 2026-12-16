@@ -16,7 +16,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "u
 check("manifest v5", manifest.manifestVersion === 5);
 check("host PS minVersion 24.0.0", manifest.host.app === "PS" && manifest.host.minVersion === "24.0.0");
 check("painel declarado", manifest.entrypoints.some((e) => e.type === "panel" && e.id === "ppmPanel"));
-check("so a permissao localFileSystem (pasta escolhida pelo usuario)", JSON.stringify(manifest.requiredPermissions) === JSON.stringify({ localFileSystem: "request" }));
+check("permissoes minimas: pasta escolhida pelo usuario + abrir apenas .bat", JSON.stringify(manifest.requiredPermissions) === JSON.stringify({ localFileSystem: "request", launchProcess: { schemes: [], extensions: [".bat"] } }));
 check("main existe", fs.existsSync(path.join(root, manifest.main)));
 
 // 2. versoes
