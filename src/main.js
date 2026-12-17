@@ -4,7 +4,6 @@ const logger = require("./utils/logger.js");
 const errors = require("./utils/error-handler.js");
 const { createNavigation } = require("./components/navigation.js");
 const dashboard = require("./components/dashboard.js");
-const placeholder = require("./components/placeholder-panel.js");
 const diagnosticsPanel = require("./components/diagnostics-panel.js");
 const optimizationPanel = require("./components/optimization-panel.js");
 const cleanupPanel = require("./components/cleanup-panel.js");

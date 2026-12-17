@@ -27,7 +27,7 @@ function render() {
 
   const status = card("Estado do projeto");
   status.appendChild(el("div", "muted",
-    "Ativos: diagnóstico, perfis de otimização, limpeza (memória; rascunhos em teste) e monitor de RAM do sistema. Otimização rápida disponível acima. " +
+    "Todas as seções estão ativas (a exclusão de rascunhos na Limpeza ainda está em validação). " +
     "Nenhum dado de desempenho é exibido enquanto não for lido de fonte real."));
   root.appendChild(status);
 

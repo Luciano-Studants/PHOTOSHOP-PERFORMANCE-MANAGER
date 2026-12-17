@@ -69,7 +69,7 @@ function renderReport(container, report) {
 
   const un = card("Não disponível pelo UXP");
   report.unavailable.forEach((t) => un.appendChild(el("div", "muted", "• " + t)));
-  un.appendChild(el("div", "muted", "Estes itens exigem um componente nativo (planejado para a Fase 8)."));
+  un.appendChild(el("div", "muted", "O UXP não os lê. Veja-os na aba Monitor > \"Coletar dados do Windows\" (componente auxiliar, sob sua permissão)."));
   container.appendChild(un);
 
   container.appendChild(el("div", "muted", "Gerado às " + report.time.slice(11, 19) + " (UTC). Nenhuma configuração foi alterada."));

@@ -109,7 +109,10 @@ function buildRecommendations(input) {
   return out;
 }
 
-/** O que o plugin NAO consegue medir (documentado na Fase 1). Mostrado ao usuario como limitacao. */
+/**
+ * O que o UXP sozinho NAO consegue ler. Estes itens vem do componente auxiliar do Windows
+ * (aba Monitor > "Coletar dados do Windows"), nao deste diagnostico.
+ */
 function unavailableItems() {
   return [
     "Placa de vídeo (GPU)",

@@ -1,6 +1,6 @@
 {
   "name": "photoshop-performance-manager",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "Plugin nao oficial (UXP) para diagnostico e otimizacao do Adobe Photoshop.",
   "private": true,
   "scripts": {

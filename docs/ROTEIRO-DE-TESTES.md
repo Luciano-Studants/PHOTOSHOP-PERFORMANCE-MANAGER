@@ -1,6 +1,6 @@
-# Roteiro de testes no Photoshop real — Fase 9
+# Roteiro de testes no Photoshop real — Fase 9/10
 
-Cada item: faça, compare com o esperado e anote OK / FALHOU (com o texto do erro). Versão testada: 0.9.0.
+Cada item: faça, compare com o esperado e anote OK / FALHOU (com o texto do erro). Versão testada: 1.0.0.
 
 ## A. Automáticos (rodar na pasta do projeto com Node: `npm run check`)
 Cobrem: manifest, regras de diagnóstico, perfis, backup/restauração, classificação e exclusão de rascunhos, monitor,
@@ -11,7 +11,7 @@ clica em todos os botões com um Photoshop simulado. **Não substituem os testes
 | # | Teste | Esperado | Já validado |
 |---|---|---|---|
 | 1 | Instalar copiando a pasta para `Plug-ins` e reiniciar | Painel em Plug-ins > Photoshop Performance Manager | sim |
-| 2 | Início: ambiente | Photoshop 24.7.1, UXP 7.1.0, plugin 0.9.0, compatível | sim (0.2.1+) |
+| 2 | Início: ambiente | Photoshop 24.7.1, UXP 7.1.0, plugin 1.0.0, compatível | sim (0.2.1+) |
 | 3 | Diagnóstico | RAM, CPU, preferências e documento batem com o Photoshop | sim |
 | 4 | Otimização: perfil + confirmar | Valores gravados e lidos de volta; Preferências do Photoshop mostram o mesmo | sim |
 | 5 | Otimização: Restaurar valores anteriores | Volta para os valores guardados | **pendente** |
